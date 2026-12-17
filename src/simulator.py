@@ -39,5 +39,5 @@ if __name__ == "__main__":
   for i in result:
     print(f"{i}: {result[i]} times")
 
-  print(expected_counts(symbols, biased_weights, 1000)
-  print(expected_counts(symbols, weights, 1000)
+  print(expected_counts(symbols, biased_weights, 1000))
+  print(expected_counts(symbols, weights, 1000))
