@@ -24,8 +24,7 @@ if __name__ == "__main__":
   symbols = ["A", "B", "C"]
   weights = [50, 30, 20]
   rng = random.Random(42)
-  for i in range(10):
-    print(spin(symbols, weights, rng))
+  print(simulate(symbols, weights, rng, 1000))
 
 
 
