@@ -150,7 +150,8 @@ At a preselected 5% significance level, this run would be detected for the revie
 
 
 ## How it works
-
+ 
+```mermaid
 flowchart TD
     A[Player spins the slot] --> B{Rig switch on?}
     B -->|No| C[Fair random numbers]
@@ -166,6 +167,8 @@ flowchart TD
     I --> J
     J -->|passes| K[FAIR]
     J -->|fails| L[RIGGED]
+```
+ 
 
 [^1]: A biased simulator is a simulator that uses
 intentionally modified probabilities.
