@@ -32,11 +32,10 @@ def chi_square(observed: dict, expected:dict):
 
   return total
 
+def degrees_of_freedom(symbols:list):
+   df = len(symbols) - 1
+   return df
 
-
-
-# for example, our dictionaries are: observed = {"A": 480, "B": 308, "C": 212}
-# expected = {"A": 500, "B": 300, "C": 200}
 
 
 
