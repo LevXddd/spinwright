@@ -139,3 +139,18 @@ flowchart TD
 
 Therefore, the seed mush change on each one. One solution is to use the current time, which the `time()` function from `<time.h>` returns as the number of seconds elapsed since 1 January 1970.
 
+The time(NULL) function returns the number of seconds
+elapsed since 1 January 1970 (UTC) on Unix-based systems.
+
+NULL indicates that no pointer is provided for storing
+the result.
+
+The returned value is converted to an unsigned integer
+and passed to srand() as the seed.
+
+```C
+#include <stdlib.h>
+#include <time.h>
+
+srand((unsigned)time(NULL));
+int n = rand() % 100 + 1; ```
