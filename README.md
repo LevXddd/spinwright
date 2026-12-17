@@ -4,43 +4,142 @@
 
 Spinwright is project that is proposed for CS50P stone. This program proposes a controlled environment and experiment with a reference simulator[^3] and a deliberately biased[^1] variant. At this moment, it is fair to mention that there is no runnable simulator or web application yet.
 
-## Example experiment 
 
-Suppose a single reel produces three symbols with declared probabilities, for example, of 50 %, 30 % and 20%: 
+## Example Experiment
 
-result = random.choices(
-    symbols,
-    weights=[50, 30, 20],
-    k=1
-)
+Suppose a single reel contains three possible symbols:
+A, B, and C, with declared probabilities of 50%, 30%,
+and 20%, respectively.
 
-A run of 1000 independent spins might produce the following illustrative counts[^2].
+A hypothetical run of 1,000 independent spins might
+produce the following results.
 
 | Symbol | Expected count | Example count | Contribution to χ² |
-| --- | ---: | ---: | ---: |
+| :---: | ---: | ---: | ---: |
 | A | 500 | 540 | 3.20 |
 | B | 300 | 270 | 3.00 |
 | C | 200 | 190 | 0.50 |
 | **Total** | **1,000** | **1,000** | **6.70** |
 
-The first row is symbol. Symbol, which can be gotten after the spin. 
-The second row is expected count. Expected count is calculated via the next algorithm:
-\[
-E_A=1000\cdot0.5=500
-\]
+> [!NOTE]
+> These results are illustrative and do not represent
+> data collected from an implemented simulator.
 
-\[
-E_B=1000\cdot0.3=300
-\]
+### Expected Count
 
-\[
-E_C=1000\cdot0.2=200
-\]
+The expected count represents the number of times
+a symbol is expected to appear based on its
+declared probability.
 
-The third row is example count.  We were promised that we would get 50 percent of probability for symbol A, however, in the specific experiment, we got symbol A in 54 percent of cases. 
+The expected count is calculated using the formula:
 
-The fourth row is contribution to x^2. Here we are checking from the mathematical perspective the difference of each symbol.
-<img width="281" height="553" alt="image" src="https://github.com/user-attachments/assets/c012dd95-8b7a-4ee0-aafa-bd943d6cd39f" />
+$$
+E_i = N \cdot p_i
+$$
+
+Where:
+
+- $E_i$ — expected count of symbol i.
+- $N$ — total number of spins.
+- $p_i$ — declared probability of symbol i.
+
+For our example:
+
+$$
+E_A = 1000 \cdot 0.5 = 500
+$$
+
+$$
+E_B = 1000 \cdot 0.3 = 300
+$$
+
+$$
+E_C = 1000 \cdot 0.2 = 200
+$$
+
+### Observed Count
+
+The observed count represents the actual number
+of times a symbol appears during an experiment.
+
+In our hypothetical example, symbol A appears
+540 times instead of the expected 500 times.
+
+Its observed relative frequency is therefore:
+
+$$
+\frac{540}{1000} \cdot 100 = 54\%
+$$
+
+However, this difference alone does not prove
+that the simulator is biased.
+
+### Chi-Square Goodness-of-Fit Test
+
+The chi-square test is used to evaluate whether
+the observed frequencies are consistent with
+the declared probability distribution.
+
+The formula is:
+
+$$
+\chi^2 = \sum_{i=1}^{k}
+\frac{(O_i-E_i)^2}{E_i}
+$$
+
+Where:
+
+- $O_i$ — observed count.
+- $E_i$ — expected count.
+- $k$ — number of possible symbols.
+
+#### Calculations
+
+For symbol A:
+
+$$
+\frac{(540-500)^2}{500}=3.2
+$$
+
+For symbol B:
+
+$$
+\frac{(270-300)^2}{300}=3.0
+$$
+
+For symbol C:
+
+$$
+\frac{(190-200)^2}{200}=0.5
+$$
+
+The final chi-square statistic is:
+
+$$
+\boxed{\chi^2=3.2+3.0+0.5=6.7}
+$$
+
+### Interpretation
+
+Since there are three possible symbols and
+the probabilities are specified in advance,
+the number of degrees of freedom is:
+
+$$
+df = k-1 = 3-1 = 2
+$$
+
+With a chi-square statistic of 6.7 and two
+degrees of freedom, the approximate p-value
+is 0.035.
+
+At a predefined significance level of 5%,
+this result would be flagged for further review.
+
+However, statistical significance does not
+necessarily indicate intentional manipulation.
+A reference simulator can also produce
+a flagged result due to random variation.
 
 
 
