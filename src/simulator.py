@@ -24,6 +24,22 @@ def expected_counts(symbols:list, weights:list, n:int):
 
   return expected
 
+def chi_square(observed: dict, expected:dict):
+  total = 0
+  for symbol in observed:
+    result = (observed[symbol] - expected[symbol]) ** 2 / expected[symbol]
+    total += result
+
+  return total
+
+
+
+
+# for example, our dictionaries are: observed = {"A": 480, "B": 308, "C": 212}
+# expected = {"A": 500, "B": 300, "C": 200}
+
+
+
 
 
 if __name__ == "__main__":
@@ -31,13 +47,8 @@ if __name__ == "__main__":
   weights = [50, 30, 20]
   biased_weights = [56, 20, 24]
   rng = random.Random(42)
-  result = simulate(symbols, weights, rng, 1000)
-  for i in result:
-    print(f"{i}: {result[i]} times")
-  result = simulate(symbols, biased_weights, rng, 1000)
+  reference = simulate(symbols, weights, rng, 1000)
+  biased = simulate(symbols, biased_weights, rng, 1000)
+  print(chi_square(reference, expected))
+  print(chi_square(biased, expected))
   
-  for i in result:
-    print(f"{i}: {result[i]} times")
-
-  print(expected_counts(symbols, biased_weights, 1000))
-  print(expected_counts(symbols, weights, 1000))
