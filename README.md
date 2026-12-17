@@ -1,6 +1,6 @@
 # Spinwright
 
-**University Project""
+**University Project**
 
 Spinwright is project that is proposed for CS50P stone. This program proposes a controlled environment and experiment with a reference simulator and a deliberately biased variant. At this moment, it is fair to mention that there is no runnable simulator or web application yet.
 
