@@ -49,6 +49,8 @@ if __name__ == "__main__":
   rng = random.Random(42)
   reference = simulate(symbols, weights, rng, 1000)
   biased = simulate(symbols, biased_weights, rng, 1000)
+  observed = {"A": 480, "B": 308, "C": 212}
+  expected = {"A": 500, "B": 300, "C": 200}
   print(chi_square(reference, expected))
   print(chi_square(biased, expected))
   
