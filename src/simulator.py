@@ -44,20 +44,23 @@ def p_value(chi:float):
 def detecting_bias(p:float, alpha: float = 0.05):
   return p < alpha
 
+def experiments(symbols:list, weights:list, rng: random.Random, n:int, trials:int):
+  flagged = 0 
+  result = expected_counts(symbols, weights, n)
+  for i in range(trials):
+    observed = simulate(symbols, weights, rng, n)
+    chi = chi_square(observed, result)
+    p = p_value(chi)
+    if detecting_bias(p):
+      flagged += 1
+
+  return flagged
 
 
 
 if __name__ == "__main__":
   symbols = ["A", "B", "C"]
   weights = [50, 30, 20]
-  biased_weights = [56, 20, 24]
   rng = random.Random(42)
-  reference = simulate(symbols, weights, rng, 1000)
-  biased = simulate(symbols, biased_weights, rng, 1000)
-  observed = {"A": 480, "B": 308, "C": 212}
-  expected = {"A": 500, "B": 300, "C": 200}
-  reference_chi = chi_square(reference, expected)
-  biased_chi = chi_square(biased, expected)
   
-  print(detecting_bias(p_value(reference_chi)))
-  print(detecting_bias(p_value(biased_chi)))
+  print(experiments(symbols, weights, rng, 1000, 1000))
