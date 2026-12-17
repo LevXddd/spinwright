@@ -46,3 +46,19 @@ print(result[0])
 
 Both methods generate outcomes according to the
 same probability distribution.
+
+
+## Method 3 - Cumulative Probabilities in C
+
+The same principle can also be implemented in C.
+A pseudo-random integer between 1 and 100 is
+generated and mapped to a symbol according to
+its assigned probability range.
+
+This example demonstrates the basic implementation
+of a weighted random selection in C.
+
+
+
+
+
