@@ -148,6 +148,25 @@ With fixed probabilities and two degrees of freedom, the example gives a p-value
 At a preselected 5% significance level, this run would be detected for the review. An unbiased simulator can also produce a flagged run.
 
 
+
+## How it works
+
+flowchart TD
+    A[Player spins the slot] --> B{Rig switch on?}
+    B -->|No| C[Fair random numbers]
+    B -->|Yes| D[Secretly biased numbers]
+    C --> E[Spin results]
+    D --> E[Spin results]
+    E --> F[Auditor]
+    F --> G[Randomness check]
+    F --> H[Frequency check]
+    F --> I[Sealed-result check]
+    G --> J{Verdict}
+    H --> J
+    I --> J
+    J -->|passes| K[FAIR]
+    J -->|fails| L[RIGGED]
+
 [^1]: A biased simulator is a simulator that uses
 intentionally modified probabilities.
 
