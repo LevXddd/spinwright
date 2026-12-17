@@ -22,6 +22,7 @@ def expected_counts(symbols:list, weights:list, n:int):
     formula = n * (weights[i] / total)
     expected[symbols[i]] = formula
 
+  return expected
 
 
 
@@ -38,3 +39,5 @@ if __name__ == "__main__":
   for i in result:
     print(f"{i}: {result[i]} times")
 
+  print(expected_counts(symbols, biased_weights, 1000)
+  print(expected_counts(symbols, weights, 1000)
