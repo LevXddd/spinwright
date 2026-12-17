@@ -41,3 +41,8 @@ result = random.choices(symbols, weights=weights)
 
 print(result[0])
 ```
+
+
+
+Both methods generate outcomes according to the
+same probability distribution.
