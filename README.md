@@ -39,9 +39,9 @@ $$
 
 Where:
 
-- $E_i$ — expected count of symbol i.
-- $N$ — total number of spins.
-- $p_i$ — declared probability of symbol i.
+- $E_i$: expected count of symbol i.
+- $N$: total number of spins.
+- $p_i$: declared probability of symbol i.
 
 For our example:
 
