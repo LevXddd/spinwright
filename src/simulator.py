@@ -1,4 +1,5 @@
 import random
+import math
 
 def spin(symbols:list, weights:list, rng: random.Random):
   return rng.choices(symbols, weights=weights)[0]
@@ -37,6 +38,11 @@ def degrees_of_freedom(symbols:list):
    return df
 
 
+def p_value(chi:float):
+  return math.exp(-chi/2)
+
+def detecting_bias(p:float, alpha: float = 0.05):
+  return p < alpha
 
 
 
@@ -50,6 +56,8 @@ if __name__ == "__main__":
   biased = simulate(symbols, biased_weights, rng, 1000)
   observed = {"A": 480, "B": 308, "C": 212}
   expected = {"A": 500, "B": 300, "C": 200}
-  print(chi_square(reference, expected))
-  print(chi_square(biased, expected))
+  reference_chi = chi_square(reference, expected)
+  biased_chi = chi_square(biased, expected)
   
+  print(detecting_bias(p_value(reference_chi)))
+  print(detecting_bias(p_value(biased_chi)))
