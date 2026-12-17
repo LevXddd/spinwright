@@ -5,18 +5,15 @@ def spin(symbols:list, weights:list, rng: random.Random):
 
 
 def simulate(symbols:list, weights:list, rng: random.Random, n:int):
-  gambling = {}
+  counts = {}
   for symbol in symbols:
-    gambling[symbol] = 0
+    counts[symbol] = 0
     
   for i in range(n):
     result = spin(symbols, weights, rng)
-    gambling[result] += 1
+    counts[result] += 1
     
-  return gambling
-
-
-
+  return counts
 
 
 
