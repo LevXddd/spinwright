@@ -89,9 +89,9 @@ $$
 
 Where:
 
-- $O_i$ — observed count.
-- $E_i$ — expected count.
-- $k$ — number of possible symbols.
+- $O_i$: observed count.
+- $E_i$: expected count.
+- $k$: number of possible symbols.
 
 #### Calculations
 
