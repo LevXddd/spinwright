@@ -17,7 +17,7 @@ Suppose a single reel produces three symbols with declared probabilities, for ex
 
 Each contribution is the squared difference between the observed and expected count, divided by the expected count.
 With fixed probabilities and two degrees of freedom, the example gives a p-value of about 0.035.
-At a preselected 5% significance level, this run would be detected for the review. An unbiased[1] simulator can also produce a flagged run.
+At a preselected 5% significance level, this run would be detected for the review. An unbiased[^1] simulator can also produce a flagged run.
 
 
 [^1]: A biased simulator is a simulator that uses
