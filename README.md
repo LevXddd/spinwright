@@ -170,6 +170,11 @@ flowchart TD
 ```
  
 
+## Documentation
+
+- [Simulation Principles](docs/simulation.md)
+
+
 [^1]: A biased simulator is a simulator that uses
 intentionally modified probabilities.
 
