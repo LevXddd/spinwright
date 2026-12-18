@@ -131,6 +131,32 @@ First, the function `len(symbols)` returns the number of elements in the list, w
 
 
 ## 4. chi_square()
+Unlike the previous function, the function chi_square() is made for statistical analysis. 
+```python
+def chi_square(observed: dict, expected: dict):
+    total = 0
+
+    for symbol in observed:
+        result = (observed[symbol] - expected[symbol]) ** 2 / expected[symbol]
+        total += result
+
+    return total
+```
+Consider the following input for parameters:
+```python
+observed = simulate(symbols, weights, rng, 1000)
+expected = expected_counts(symbols, weights, 1000)
+```
+There is used the following formula that is known as "Chi-Square":
+$$
+\chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
+$$
+
+
+
+
+
+
 
 ## 5. degrees_of_freedom()
 
