@@ -108,9 +108,10 @@ def expected_counts(symbols: list, weights: list, n: int):
 This function does not use an RNG, because it does not to generate random numbers. For the same input, expected_counts() always returns the same result.
 
 Consider the following input:
-
+```
 symbols = ["A", "B", "C"]
-weights = [50, 30, 20]
+weights = [50, 30, 20]```
+
 ```python
 n = 1000
 total = 100
