@@ -88,24 +88,30 @@ After completing all iterations, there will be returned the dictionary that cont
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## 3. expected_counts()
+
+Unlike the previous function, expected_counts() does not generate random numbers. Instead, it calculates how many times each symbol is expected to appear in n draws.
+
+For example, if n = 1000, expected_counts() returns 500 for A, 300 for B, and 200 for C
+
+```python
+def expected_counts(symbols: list, weights: list, n: int):
+    expected = {}
+    total = sum(weights)
+
+    for i in range(len(symbols)):
+        formula = n * (weights[i] / total)
+        expected[symbols[i]] = formula
+
+    return expected
+```
+Firstly, there is not rng, because we do not need to generate random numbers. The output of the expected_counts() functions will be always the same if the data is entered the same.
+
+
+
+
+
+
 
 ## 4. chi_square()
 
