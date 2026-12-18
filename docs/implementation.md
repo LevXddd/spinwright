@@ -148,6 +148,7 @@ observed = simulate(symbols, weights, rng, 1000)
 expected = expected_counts(symbols, weights, 1000)
 ```
 There is used the following formula that is known as "Chi-Square":
+
 $$
 \chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
 $$
