@@ -154,8 +154,11 @@ $$
 $$
 
 O - observed count
+
 E - expected count
+
 $$\sum$$ - the sum of the results
+
 $$\chi^2$$ - the final statistic
 
 
