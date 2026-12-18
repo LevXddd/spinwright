@@ -168,6 +168,31 @@ flowchart TD
     J -->|passes| K[FAIR]
     J -->|fails| L[RIGGED]
 ```
+
+## Proposed architecture
+
+```mermaid
+flowchart LR
+    A[Declared probabilities] --> B[Simulator]
+    C[Optional bias] --> B
+    B --> D[Recorded outcomes]
+    A --> E[Expected counts]
+    D --> F[Observed counts]
+    E --> G[Chi-square test]
+    F --> G
+    D --> H[Entropy summary]
+    G --> I[Audit report]
+    H --> I
+    B --> J[Commitment before reveal]
+    J --> K[Verify revealed outcome]
+    D --> K
+    K --> I
+```
+
+
+
+
+
  
 
 ## Documentation
