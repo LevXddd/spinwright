@@ -161,6 +161,72 @@ $$\sum$$ - the sum of the results
 
 $$\chi^2$$ - the final statistic
 
+The Chi-Square formula investigates the difference between the expected and the real date, which is actual for system that is used for casino, and other gambling projects. 
+Let's consider the following input:
+Symbol	Expected (E)	Observed (O)
+A	500	480
+B	300	308
+C	200	212
+
+Firstly, there is received the difference: 480 - 580 = -20. For B: 308 - 308 = 8. For C: 212 - 200 = 12. 
+If we calculate the differences: -20 + 8 + 12 = 9; however, the problem exists. For avoiding this, we are using the squared:
+\[
+(-20)^2=400
+\]
+
+\[
+8^2=64
+\]
+
+\[
+12^2=144
+\]
+
+Consider the following input:
+Situation 1
+Expected: 100Observed: 80Отклонение: 20
+\[
+\frac{(80-100)^2}{100}=4
+\]
+
+
+
+Situation 2
+Expected: 1000Observed: 980Отклонение: 20
+\[
+\frac{(980-1000)^2}{1000}=0.4
+\]
+
+For avoiding the same difference, we should divide this by the expected count.
+
+Symbol A:
+\[
+\frac{(480-500)^2}{500}
+=\frac{400}{500}=0.8
+\]
+
+Symbol B:
+\[
+\frac{(308-300)^2}{300}
+=\frac{64}{300}\approx0.2133
+\]
+
+Symbol C:
+\[
+\frac{(212-200)^2}{200}
+=\frac{144}{200}=0.72
+\]
+
+The following:
+\[
+\chi^2=0.8+0.2133+0.72
+\]
+
+\[
+\boxed{\chi^2\approx1.7333}
+\]
+
+
 
 
 
