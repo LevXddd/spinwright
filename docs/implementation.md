@@ -63,6 +63,48 @@ We use [0] to extract that element from the list.
 
 ## 2. simulate()
 
+```python
+def simulate(symbols:list, weights:list, rng = random.Random, n:int):
+    counts = {}
+    for symbol in symbols:
+        counts[symbol] += 1
+    return counts
+```
+We already understand symbols, weights, and rng.
+The only new parameter is n:int -> it represents the number of spins that will be performed using the function spin().
+First of all, there is created an empty dictionary that is assigned an initial count of zero to each symbol.
+For example, if symbols = ["A", "B", "C"], there will be the following result
+```python
+{"A": 0, "B": 0, "C" = 0}
+```
+Instead of calling spin() once, it is called n times. If the function spin() returns "B", then:
+```python
+counts[result] =+
+```
+Becomes:
+```counts["B"] += 1```
+
+After completing all iterations, there will be returned the dictionary that contains the number of occurrences of each symbol. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 3. expected_counts()
 
 ## 4. chi_square()
