@@ -1,0 +1,76 @@
+# Implementation Notes
+
+This document explains how each function in `src/simulator.py`
+works, including Python syntax, mathematical formulas,
+and the reasoning behind implementation decisions.
+
+## Table of Contents
+
+1. [spin()](#1-spin)
+2. [simulate()](#2-simulate)
+3. [expected_counts()](#3-expected_counts)
+4. [chi_square()](#4-chi_square)
+5. [degrees_of_freedom()](#5-degrees_of_freedom)
+6. [p_value()](#6-p_value)
+7. [detecting_bias()](#7-detecting_bias)
+8. [experiments()](#8-experiments)
+
+## 1. spin()
+
+```python
+def spin(symbols: list, weights: list, rng: random.Random):
+    return rng.choices(symbols, weights=weights)[0]
+```
+
+### Random Number Generation
+
+`random` is a Python module, while `Random` is a class
+within this module. `rng` is an instance of this class.
+
+For testing, we use 42 as the seed to generate a
+reproducible random sequence.
+
+```python
+rng = random.Random(42)
+```
+
+If the results change while using the same random sequence,
+we will know that the changes were caused by our modifications,
+rather than randomness.
+
+In the future, this will become an optional setting
+for testing and debugging.
+
+### Weighted Random Selection
+
+The syntax of the choices() method:
+
+```python
+random.choices(population, weights=None, *, cum_weights=None, k=1)
+```
+
+For now, it is important to understand the first, second,
+and last parameters:
+
+- `population` - a sequence of elements from which we select.
+- `weights` - the relative weights of each element.
+  By default, if we provide three elements without weights,
+  each has a 33.33% chance of being selected.
+- `k` — the number of random selections made per call.
+
+Since k=1 by default, we get a list containing one element.
+We use [0] to extract that element from the list.
+
+## 2. simulate()
+
+## 3. expected_counts()
+
+## 4. chi_square()
+
+## 5. degrees_of_freedom()
+
+## 6. p_value()
+
+## 7. detecting_bias()
+
+## 8. experiments()
