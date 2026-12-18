@@ -107,6 +107,25 @@ def expected_counts(symbols: list, weights: list, n: int):
 ```
 This function does not use an RNG, because it does not to generate random numbers. For the same input, expected_counts() always returns the same result.
 
+Consider the following input:
+
+symbols = ["A", "B", "C"]
+weights = [50, 30, 20]
+```python
+n = 1000
+total = 100
+expected = {}
+```
+First, the function `len(symbols)` returns the number of elements in the list, which is 3 in this example. Second, the loop is therefore equivalent to `for i in range(3):'.
+
+
+
+
+
+
+
+
+
 
 
 ## 4. chi_square()
