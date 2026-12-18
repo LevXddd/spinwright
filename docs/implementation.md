@@ -105,11 +105,7 @@ def expected_counts(symbols: list, weights: list, n: int):
 
     return expected
 ```
-Firstly, there is not rng, because we do not need to generate random numbers. The output of the expected_counts() functions will be always the same if the data is entered the same.
-
-
-
-
+This function does not use an RNG, because it does not to generate random numbers. For the same input, expected_counts() always returns the same result.
 
 
 
