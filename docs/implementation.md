@@ -153,8 +153,10 @@ $$
 \chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
 $$
 
-
-
+O - observed count
+E - expected count
+$$\sum$$ - the sum of the results
+$$\chi^2$$ - the final statistic
 
 
 
