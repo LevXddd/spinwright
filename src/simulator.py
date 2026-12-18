@@ -4,6 +4,30 @@ import math
 def spin(symbols:list, weights:list, rng: random.Random):
   return rng.choices(symbols, weights=weights)[0]
 
+'''
+This works in the following way -> for testing, we use 42 as
+the seed to generate a reproducible random sequence.
+
+If the results change while using the same random sequence,
+we will know that the changes were caused by our modifications,
+rather than randomness.
+
+In the future, this will become an optional setting for debugging.
+
+random.choices(population, weights=None, *, cum_weights=None, k=1)
+
+For now, it is important to understand the first, second,
+and last parameters.
+
+population = a sequence of elements from which we select.
+weights = the relative probability of selecting each element.
+By default, if we provide 3 elements, each has a 33.33% chance.
+k = the number of random selections made per call.
+
+Since k=1 by default, we get a list containing one element.
+We use [0] to extract that element from the list.
+
+'''
 
 def simulate(symbols:list, weights:list, rng: random.Random, n:int):
   counts = {}
