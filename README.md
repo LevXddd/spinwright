@@ -219,4 +219,4 @@ The simulator includes:
 - Bias detection using a significance threshold.
 - Repeated experiments to measure detection frequency.
 
-The current p-value calculation assumes two degrees of freedom.
+P-values are calculated using SciPy based on the number of degrees of freedom.
