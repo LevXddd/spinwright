@@ -10,7 +10,7 @@ int main(void){
     int count_b = 0;
     int count_c = 0;
     
-    for (int i; i=0; i < 1000; ++i){
+    for (int i = 0; i < 1000; ++i){
         int number = rand() % 100 + 1;
         if (number <= 50) {
         ++count_a;
@@ -19,7 +19,7 @@ int main(void){
     } else {
         ++count_c;
     }
-    
+    }
     printf("A: %d, B: %d, C: %d\n", count_a, count_b, count_c);
     
     return EXIT_SUCCESS;
