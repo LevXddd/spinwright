@@ -147,7 +147,7 @@ Consider the following input for parameters:
 observed = simulate(symbols, weights, rng, 1000)
 expected = expected_counts(symbols, weights, 1000)
 ```
-There is used the following formula that is known as "Chi-Square":
+There is used the following formula that is known as "Pearson's Chi-Square test":
 
 $$
 \chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
@@ -161,15 +161,20 @@ $$\sum$$ - the sum of the results
 
 $$\chi^2$$ - the final statistic
 
-The Chi-Square formula investigates the difference between the expected and the real date, which is actual for system that is used for casino, and other gambling projects. 
+The chi-square statistic measures the difference between the expected and the observed data. This is relevant for systems used in casinos and other gambling applications
+
 Let's consider the following input:
 Symbol	Expected (E)	Observed (O)
 A	500	480
 B	300	308
 C	200	212
 
-Firstly, there is received the difference: 480 - 580 = -20. For B: 308 - 308 = 8. For C: 212 - 200 = 12. 
-If we calculate the differences: -20 + 8 + 12 = 9; however, the problem exists. For avoiding this, we are using the squared:
+First, we calculate the difference O − E for each symbol:
+A: 480 − 500 = −20
+B: 308 − 300 = 8
+C: 212 − 200 = 12"
+
+Positive and negative differences cancel each other. To avoid this, we square each difference:
 \[
 (-20)^2=400
 \]
@@ -225,6 +230,8 @@ The following:
 \[
 \boxed{\chi^2\approx1.7333}
 \]
+
+1.733 is considered here as a small discrepancy. For example, 0 is considered as an ideal result, while 5.991 is already a critical one.
 
 
 
