@@ -207,3 +207,16 @@ intentionally modified probabilities.
 Each contribution is the squared difference between the observed and expected count, divided by the expected count.
 
 [^3]: a simulator that follows the declared probability distribution.
+
+## Statistical Analysis
+
+The simulator includes:
+
+- Weighted random symbol generation.
+- Reproducible simulations using seeded RNG.
+- Observed and expected frequency calculations.
+- Chi-square goodness-of-fit testing.
+- Bias detection using a significance threshold.
+- Repeated experiments to measure detection frequency.
+
+The current p-value calculation assumes two degrees of freedom.
