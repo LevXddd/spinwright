@@ -49,7 +49,7 @@ def experiments(symbols:list, weights:list, rng: random.Random, n:int, trials:in
   for i in range(trials):
     observed = simulate(symbols, weights, rng, n)
     chi = chi_square(observed, result)
-    p = p_value(chi)
+    p = p_value(chi, degrees_of_freedom(symbols))
     if detecting_bias(p):
       flagged += 1
 
