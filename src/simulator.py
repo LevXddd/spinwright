@@ -1,5 +1,9 @@
 import random
 import math
+from scipy.stats import chi2   
+
+def p_value(chi, df):
+    return chi2.sf(chi, df)
 
 def spin(symbols:list, weights:list, rng: random.Random):
   return rng.choices(symbols, weights=weights)[0]
