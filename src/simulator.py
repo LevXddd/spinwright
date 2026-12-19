@@ -1,5 +1,4 @@
 import random
-import math
 from scipy.stats import chi2   
 
 def p_value(chi, df):
@@ -40,11 +39,7 @@ def chi_square(observed: dict, expected:dict):
 def degrees_of_freedom(symbols:list):
    df = len(symbols) - 1
    return df
-
-
-def p_value(chi:float):
-  return math.exp(-chi/2)
-
+    
 def detecting_bias(p:float, alpha: float = 0.05):
   return p < alpha
 
