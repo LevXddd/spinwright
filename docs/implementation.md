@@ -147,96 +147,107 @@ Consider the following input for parameters:
 observed = simulate(symbols, weights, rng, 1000)
 expected = expected_counts(symbols, weights, 1000)
 ```
-There is used the following formula that is known as "Pearson's Chi-Square test":
+
+There is used the following formula that is known as **"Pearson's Chi-Square test"**:
 
 $$
 \chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
 $$
 
-O - observed count
+- $O$ - observed count
+- $E$ - expected count
+- $\sum$ - the sum of the results
+- $\chi^2$ - the final statistic
 
-E - expected count
+The chi-square statistic measures the difference between the expected and the observed data. This is relevant for systems used in casinos and other gambling applications.
 
-$$\sum$$ - the sum of the results
-
-$$\chi^2$$ - the final statistic
-
-The chi-square statistic measures the difference between the expected and the observed data. This is relevant for systems used in casinos and other gambling applications
+### Example
 
 Let's consider the following input:
-Symbol	Expected (E)	Observed (O)
-A	500	480
-B	300	308
-C	200	212
 
-First, we calculate the difference O − E for each symbol:
-A: 480 − 500 = −20
-B: 308 − 300 = 8
-C: 212 − 200 = 12"
+| Symbol | Expected (E) | Observed (O) |
+|:------:|-------------:|-------------:|
+| A      | 500          | 480          |
+| B      | 300          | 308          |
+| C      | 200          | 212          |
+
+First, we calculate the difference $O - E$ for each symbol:
+
+$$
+\begin{aligned}
+A &: 480 - 500 = -20 \\
+B &: 308 - 300 = 8 \\
+C &: 212 - 200 = 12
+\end{aligned}
+$$
 
 Positive and negative differences cancel each other. To avoid this, we square each difference:
-\[
-(-20)^2=400
-\]
 
-\[
-8^2=64
-\]
-
-\[
-12^2=144
-\]
-
-Consider the following input:
-Situation 1
-Expected: 100Observed: 80Отклонение: 20
-\[
-\frac{(80-100)^2}{100}=4
-\]
-
-
-
-Situation 2
-Expected: 1000Observed: 980Отклонение: 20
-\[
-\frac{(980-1000)^2}{1000}=0.4
-\]
-
-For avoiding the same difference, we should divide this by the expected count. However, squaring alone is not enough. In Situation 1 and Situation 2, the deviation is the same (20); however, the contribution to x^2 differs: 4 in Situation 1 and 0.4 in Situation 2.
-
-Symbol A:
 $$
-\[
+\begin{aligned}
+(-20)^2 &= 400 \\
+8^2 &= 64 \\
+12^2 &= 144
+\end{aligned}
+$$
+
+### Consider the following input:
+
+**Situation 1**
+
+- Expected: 100
+- Observed: 80
+- Deviation: 20
+
+$$
+\frac{(80-100)^2}{100} = 4
+$$
+
+**Situation 2**
+
+- Expected: 1000
+- Observed: 980
+- Deviation: 20
+
+$$
+\frac{(980-1000)^2}{1000} = 0.4
+$$
+
+However, squaring alone is not enough. In Situation 1 and Situation 2, the deviation is the same (20); however, the contribution to $\chi^2$ differs: 4 in Situation 1 and 0.4 in Situation 2.
+
+### Calculation
+
+**Symbol A:**
+
+$$
 \frac{(480-500)^2}{500}
 =\frac{400}{500}=0.8
-\]
 $$
 
-Symbol B:
+**Symbol B:**
+
 $$
-\[
 \frac{(308-300)^2}{300}
-=\frac{64}{300}\approx0.2133
-\]
+=\frac{64}{300}\approx 0.2133
 $$
-Symbol C:
+
+**Symbol C:**
+
 $$
-\[
 \frac{(212-200)^2}{200}
 =\frac{144}{200}=0.72
-\]
 $$
+
 The following:
+
 $$
-\[
-\chi^2=0.8+0.2133+0.72
-\]
+\chi^2 = 0.8 + 0.2133 + 0.72
 $$
+
 $$
-\[
-\boxed{\chi^2\approx1.7333}
-\]
+\boxed{\chi^2 \approx 1.7333}
 $$
+
 1.733 is considered here as a small discrepancy. For example, 0 is considered as an ideal result, while 5.991 is already a critical one.
 
 
