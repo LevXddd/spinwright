@@ -202,35 +202,41 @@ Expected: 1000Observed: 980Отклонение: 20
 \frac{(980-1000)^2}{1000}=0.4
 \]
 
-For avoiding the same difference, we should divide this by the expected count.
+For avoiding the same difference, we should divide this by the expected count. However, squaring alone is not enough. In Situation 1 and Situation 2, the deviation is the same (20); however, the contribution to x^2 differs: 4 in Situation 1 and 0.4 in Situation 2.
 
 Symbol A:
+$$
 \[
 \frac{(480-500)^2}{500}
 =\frac{400}{500}=0.8
 \]
+$$
 
 Symbol B:
+$$
 \[
 \frac{(308-300)^2}{300}
 =\frac{64}{300}\approx0.2133
 \]
-
+$$
 Symbol C:
+$$
 \[
 \frac{(212-200)^2}{200}
 =\frac{144}{200}=0.72
 \]
-
+$$
 The following:
+$$
 \[
 \chi^2=0.8+0.2133+0.72
 \]
-
+$$
+$$
 \[
 \boxed{\chi^2\approx1.7333}
 \]
-
+$$
 1.733 is considered here as a small discrepancy. For example, 0 is considered as an ideal result, while 5.991 is already a critical one.
 
 
