@@ -248,7 +248,7 @@ $$
 \boxed{\chi^2 \approx 1.7333}
 $$
 
-For three symbols, the number of degrees of freedom is 3 - 1 = 2. At the significance level 0.05, the critical value is 5.991. Because $$ x^2 $$ = 1.733 < 5.991, the difference between the observed and expected counts is not statistically significant 
+For three symbols, the number of degrees of freedom is 3 - 1 = 2. At the significance level 0.05, the critical value is 5.991. Because  $x^2$ = 1.733 < 5.991, the difference between the observed and expected counts is not statistically significant 
 
 
 
