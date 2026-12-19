@@ -248,8 +248,7 @@ $$
 \boxed{\chi^2 \approx 1.7333}
 $$
 
-1.733 is considered here as a small discrepancy. For example, 0 is considered as an ideal result, while 5.991 is already a critical one.
-
+For three symbols, the number of degrees of freedom is 3 - 1 = 2. At the significance level 0.05, the critical value is 5.991. Because $$ x^2 $$ = 1.733 < 5.991, the difference between the observed and expected counts is not statistically significant 
 
 
 
