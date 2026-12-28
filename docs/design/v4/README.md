@@ -2,7 +2,7 @@
 
 ### Casino Floor
 
-![Casino Floor](docs/design/v4/floor.png)
+![Casino Floor](docs/design/v4/floor_idle@2x.png)
 
 ### Research Lab
 
