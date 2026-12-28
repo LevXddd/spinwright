@@ -14,6 +14,18 @@ Python for statistical analysis.
 The initial Python prototype is implemented.
 The graphical interface and C engine are under development.
 
+## Design Preview
+
+### Casino Floor
+
+![Casino Floor](docs/design/v5/floor1.png)
+
+### Research Lab
+
+![Research Lab](docs/design/v5/statistics1.png)
+
+[Full design preview](docs/design/v5/)
+
 ## Example Experiment
 
 Suppose a single reel contains three possible symbols:
