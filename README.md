@@ -1,9 +1,18 @@
 # Spinwright
 
-**University Project**
+**University Project - Statistical Auditing**
 
-Spinwright is project that is proposed for CS50P stone. This program proposes a controlled environment and experiment with a reference simulator[^3] and a deliberately biased[^1] variant. At this moment, it is fair to mention that there is no runnable simulator or web application yet.
+Spinwright is an educational research project for statistical auditing of simulated slot machines.
+This program proposes a controlled environment and experiment with a reference simulator[^3] and a deliberately biased[^1] variant. 
+The project investigates whether statistical tests can
+detect deviations from declared machine probabilities
+and identify anomalies in simulated outcomes.
 
+The planned architecture uses C for simulation and
+Python for statistical analysis.
+
+The initial Python prototype is implemented.
+The graphical interface and C engine are under development.
 
 ## Example Experiment
 
