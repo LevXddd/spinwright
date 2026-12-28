@@ -181,7 +181,13 @@ At a preselected 5% significance level, this run would be detected for the revie
 </picture>
 
 
+## Project team
 
+University group project at Ilia State University.
+
+- [LevXddd](https://github.com/LevXddd)
+- [KonLind](https://github.com/KonLind)
+- [andreireal1-byte](https://github.com/andreireal1-byte)
 
  
 
