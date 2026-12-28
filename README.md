@@ -168,48 +168,17 @@ Each contribution is the squared difference between the observed and expected co
 With fixed probabilities and two degrees of freedom, the example gives a p-value of about 0.035.
 At a preselected 5% significance level, this run would be detected for the review. An unbiased simulator can also produce a flagged run.
 
-
-
 ## How it works
- 
-```mermaid
-flowchart TD
-    A[Player spins the slot] --> B{Rig switch on?}
-    B -->|No| C[Fair random numbers]
-    B -->|Yes| D[Secretly biased numbers]
-    C --> E[Spin results]
-    D --> E[Spin results]
-    E --> F[Auditor]
-    F --> G[Randomness check]
-    F --> H[Frequency check]
-    F --> I[Sealed-result check]
-    G --> J{Verdict}
-    H --> J
-    I --> J
-    J -->|passes| K[FAIR]
-    J -->|fails| L[RIGGED]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/svg/03-spin-lifecycle.dark.svg">
+  <img alt="Spin lifecycle" src="docs/diagrams/svg/03-spin-lifecycle.light.svg" width="100%">
+</picture>
 
 ## Proposed architecture
-
-```mermaid
-flowchart LR
-    A[Declared probabilities] --> B[Simulator]
-    C[Optional bias] --> B
-    B --> D[Recorded outcomes]
-    A --> E[Expected counts]
-    D --> F[Observed counts]
-    E --> G[Chi-square test]
-    F --> G
-    D --> H[Entropy summary]
-    G --> I[Audit report]
-    H --> I
-    B --> J[Commitment before reveal]
-    J --> K[Verify revealed outcome]
-    D --> K
-    K --> I
-```
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/svg/01-system-architecture.dark.svg">
+  <img alt="System architecture" src="docs/diagrams/svg/01-system-architecture.light.svg" width="100%">
+</picture>
 
 
 
