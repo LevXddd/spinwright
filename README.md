@@ -219,7 +219,9 @@ flowchart LR
 ## Documentation
 
 - [Simulation Principles](docs/simulation.md)
-
+- [Design v4](docs/design/v4/)
+- [Design v5](docs/design/v5/)
+- [Releases](https://github.com/LevXddd/spinwright/releases)
 
 [^1]: A biased simulator is a simulator that uses
 intentionally modified probabilities.
