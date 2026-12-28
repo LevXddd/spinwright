@@ -1,9 +1,9 @@
-## Design Preview
+# Design Preview v4
 
-### Casino Floor
+## Casino Floor
 
-![Casino Floor](docs/design/v4/floor_idle@2x.png)
+![Casino Floor](./floor_idle@2x.png)
 
-### Research Lab
+## Research Lab
 
-![Research Lab](docs/design/v4/lab.png)
+![Research Lab](./lab@2x.png)
