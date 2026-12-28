@@ -1,0 +1,29 @@
+% title: From rand() to a symbol with modulo and ranges
+% desc: Worked example from docs/simulation.md. rand() returns 2543; 2543 modulo 100 is 43; adding 1 gives 44, a number from 1 to 100. The ranges 1 to 50, 51 to 80 and 81 to 100 map to symbols A, B and C with probabilities 50, 30 and 20 percent, so 44 gives symbol A.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, s/.style={box, text width=24mm, minimum height=10mm}]
+\swhead{{\ttfamily rand() \% 100 + 1} \textmd{\color{sw-text2}· from a raw number to a symbol}}{Worked example from \code{docs/simulation.md}.}
+\node[s] (r) at (14,-20) {\code{rand()}\\\sub{returns 2543}};
+\node[s] (m) at (48,-20) {\code{2543 \% 100}\\\sub{remainder 43}};
+\node[s] (p) at (82,-20) {\code{43 + 1}\\\sub{44, in 1–100}};
+\draw[flow] (r) -- (m); \draw[flow] (m) -- (p);
+\begin{scope}[shift={(2,-42)}]
+  \fill[sw-impl] (0,0) rectangle (50,7);
+  \fill[sw-panel] (50,0) rectangle (80,7);
+  \draw[sw-text2, line width=0.75pt] (0,0) rectangle (100,7) (50,0) -- ++(0,7) (80,0) -- ++(0,7);
+  \node[sw/base] at (22,3.5) {A · 50 \%};
+  \node[sw/base] at (65,3.5) {B · 30 \%};
+  \node[sw/base] at (90,3.5) {C · 20 \%};
+  \foreach \v/\t in {0.5/1, 50/50, 80/80, 99.5/100} \node[lbl, anchor=north] at (\v,-0.6) {\code{\t}};
+  \draw[sw-accent, line width=1.5pt] (44,-0.6) -- (44,7.6);
+  \coordinate (mark) at (44,7.6);
+  \coordinate (end) at (100,3.5);
+\end{scope}
+\draw[flow, draw=sw-accent] (p.south) |- ($(mark)+(0,4)$) -- (mark);
+\node[box, text width=20mm, minimum height=10mm, line width=1.2pt, draw=sw-text] (o) at (128,-38.5) {symbol A\\\sub{1 ≤ 44 ≤ 50}};
+\draw[flow] (end) -- (o.west);
+\node[lbl, anchor=north west, align=left, text width=146mm] at (2,-50.5) {Each range holds as many numbers as its symbol's percentage. \code{rand() \% 100} is slightly biased unless \code{RAND\_MAX + 1} is a multiple of 100.};
+\end{tikzpicture}
+\end{document}

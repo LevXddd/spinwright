@@ -1,0 +1,58 @@
+% title: Spinwright blinded experiment protocol
+% desc: Six phases across four lanes: experimenter, player, auditor and server. The experimenter writes the plan (tests, alpha 0.01, Holm), then commits: seeds and the cabinet-to-machine assignment are drawn once with Python secrets and only commitments are shown. While blinded, the server holds seeds and assignment and sends neither. The player plays both cabinets; the auditor sees interim, exploratory values only, then runs the fixed tests by cabinet number. Unblinding is a logged event that reveals seeds and machines; the report verifies seeds against commitments. Dataset provenance: E-0143 and E-0144 are independent runs, D-0142 is a demonstration with seeds selected by search, S-01 is a simulation study.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, s/.style={plan, text width=19mm, minimum height=9mm, inner xsep=1pt}]
+\def\yE{-27}\def\yP{-41}\def\yA{-55}\def\yS{-69}
+\def\xa{32}\def\xb{53}\def\xc{74}\def\xd{95}\def\xe{116}\def\xf{137}
+\swhead{Blinded experiment protocol \textmd{\color{sw-text2}· who sees what, when}}{Modelled on blinded, pre-registered trials. Seeds and the assignment are drawn once and never redrawn.}
+\begin{scope}[on background layer]
+\foreach \y in {\yE,\yP,\yA,\yS} \fill[sw-panel] (21,{\y+6.5}) rectangle (148,{\y-6.5});
+\foreach \x in {42.5,63.5,84.5,105.5,126.5} \draw[sw-rule, line width=0.6pt] (\x,-13) -- (\x,-76);
+\end{scope}
+\foreach \y/\t in {\yE/EXPERIMENTER, \yP/PLAYER, \yA/AUDITOR, \yS/SERVER} \node[lanelabel, anchor=west] at (0,\y) {\t};
+\foreach \x/\t in {\xa/PLAN, \xb/COMMIT, \xc/PLAY, \xd/AUDIT, \xe/UNBLIND, \xf/REPORT} \node[lanelabel, anchor=south] at (\x,-14.3) {\t};
+% blinded span
+\draw[sw-text2, line width=0.7pt] (43.5,-16) -- (43.5,-17.3) -- (48.5,-17.3) (99.5,-17.3) -- (104.5,-17.3) -- (104.5,-16);
+\node[lbl, anchor=center] at (74,-17.3) {blinded: no one sees machine or seeds};
+
+\node[s] (plan) at (\xa,\yE) {plan\\\sub{α 0.01, Holm}};
+\node[s] (com)  at (\xb,\yE) {commit\\\sub{seeds and plan}};
+\node[s] (play) at (\xc,\yP) {play\\\sub{cabinets 1, 2}};
+\node[s] (live) at (\xc,\yA) {live view\\\sub{interim only}};
+\node[s] (aud)  at (\xd,\yA) {fixed tests\\\sub{by cabinet no.}};
+\node[s] (unb)  at (\xe,\yE) {unblind};
+\node[s] (rep)  at (\xf,\yA) {report\\\sub{verify seeds}};
+\node[s, text width=61mm] (hold) at (\xc,\yS) {holds seeds and assignment \sub{· sends neither}};
+\node[s] (rev) at (\xe,\yS) {reveal\\\sub{logged event}};
+
+\draw[flow] (plan) -- (com);
+\draw[flow] (com.south) -- (com.south |- hold.north);
+\draw[flow] (play.south) -- (play.south |- live.north);
+\draw[flow] (live) -- (aud);
+\draw[flow] (aud.east) -- ++(3,0) |- (unb.west);
+\draw[flow] (unb) -- (rev);
+\draw[flow] (rev.east) -| (rep.south);
+\node[lbl, anchor=west, inner sep=0pt] (c1) at (129,{\yE+2.4}) {cab 1};
+\fill[sw-a] ($(c1.east)+(1.6,0)$) circle (1); \node[lbl, anchor=west, inner sep=0pt] at ($(c1.east)+(3.2,0)$) {A};
+\node[lbl, anchor=west, inner sep=0pt] (c2) at (129,{\yE-2.4}) {cab 2};
+\fill[sw-b] ($(c2.east)+(1.6,0)$) circle (1); \node[lbl, anchor=west, inner sep=0pt] at ($(c2.east)+(3.2,0)$) {B};
+\draw[flow] (unb.east) -- (128,\yE);
+
+% dataset provenance (Design v5 badges)
+\node[lanelabel, anchor=west] at (0,-84) {DATASETS};
+\begin{scope}[shift={(21,-84)}]
+\fill[sw-text] (0,-1.3) rectangle ++(2.6,2.6);
+\node[lbl, anchor=west, text=sw-text] at (3.6,0) {\code{E-0143}, \code{E-0144} independent runs};
+\draw[sw-text, line width=0.7pt, dash pattern=on 1.1pt off 0.8pt, pattern=north east lines, pattern color=sw-text2] (55,-1.3) rectangle ++(2.6,2.6);
+\node[lbl, anchor=west, text=sw-text] at (58.6,0) {\code{D-0142} demo, seeds selected};
+\draw[sw-text, line width=0.8pt] (106.3,0) circle (1.3);
+\node[lbl, anchor=west, text=sw-text] at (108.6,0) {\code{S-01} study};
+\end{scope}
+\node[lbl, anchor=west, align=left, text width=127mm] at (21,-90) {\code{D-0142} skipped COMMIT: its seeds were searched for a clear result, so it teaches but is not evidence. All runs so far use reference model 0.2 (Python), not the C engine.};
+
+\swkey{(0,-99)}
+\node[lbl, anchor=west] at (50,-99) {\tikz\fill[sw-a] (0,0) circle (1mm); \tikz\fill[sw-b] (0,0) circle (1mm);\ machines, shown only after unblinding};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+% title: Spinwright statistical audit pipeline
+% desc: Planned audit pipeline in Python. An experiment's spin logs and locked plan feed two separate paths. Pre-registered tests, the near-miss ratio test and payline chi-square per cabinet, form a family of four with Holm correction at alpha 0.01 and can decide Reject H0 or No evidence against H0. Exploratory checks, RTP against PAR, runs and transitions, and five RNG checks, get no correction and can only report Nominal only. Both go into a report with provenance and a reproduce block. Example from E-0143 on reference model 0.2: cabinet 2 near-miss test Holm p 1.3e-10, reject. Today simulator.py runs one chi-square test on one reel at alpha 0.05.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, t/.style={plan, text width=33mm, minimum height=7.5mm, align=left, inner xsep=2pt},
+  s/.style={plan, text width=21mm, minimum height=9mm}]
+\swhead{Audit pipeline \textmd{\color{sw-text2}· pre-registered vs exploratory}}{Only tests fixed in the plan before seeds were committed can reject H0.}
+\begin{scope}[on background layer]
+\fill[sw-panel, rounded corners=1.5pt] (26,-12) rectangle (151,-45);
+\fill[sw-panel, rounded corners=1.5pt] (26,-48) rectangle (151,-81);
+\end{scope}
+\fill[sw-text2] (27.6,-15.2) rectangle ++(2.4,2.4);
+\node[lanelabel, anchor=west] at (31.5,-14) {PRE-REGISTERED \textmd{· in the locked plan, ×2 = per cabinet}};
+\draw[sw-text2, line width=0.7pt, dash pattern=on 1.2pt off 0.8pt] (27.6,-51.2) rectangle ++(2.4,2.4);
+\node[lanelabel, anchor=west] at (31.5,-50) {EXPLORATORY \textmd{· chosen later, not corrected}};
+
+\node[plan, text width=20mm, minimum height=24mm, anchor=west] (in) at (0,-47) {experiment\\[3pt]\sub{spin logs}\\\sub{locked plan}};
+
+\node[t] (p1) at (46,-23) {near-miss ratio \sub{×2}};
+\node[t] (p2) at (46,-33) {payline χ² \sub{×2}};
+\node[t] (e1) at (46,-58) {RTP vs PAR, \textit{z}};
+\node[t] (e2) at (46,-67) {runs, transitions};
+\node[t] (e3) at (46,-76) {RNG checks \sub{×5}};
+
+\draw[sw-edge, line width=0.7pt] (24.5,-23) -- (24.5,-76);
+\draw[sw-edge, line width=0.7pt] (in.east) -- (24.5,-47);
+\foreach \n in {p1,p2,e1,e2,e3} \draw[flow] (24.5,0 |- \n.west) -- (\n.west);
+
+\node[s] (holm) at (80,-28) {Holm\\\sub{4 tests, α 0.01}};
+\draw[sw-edge, line width=0.7pt] (p1.east) -| (66,-28); \draw[sw-edge, line width=0.7pt] (p2.east) -| (66,-28);
+\draw[flow] (66,-28) -- (holm.west);
+\node[s] (none) at (80,-67) {no correction};
+\draw[sw-edge, line width=0.7pt] (e1.east) -| (66,-67); \draw[sw-edge, line width=0.7pt] (e3.east) -| (66,-67);
+\draw[sw-edge, line width=0.7pt] (e2.east) -- (66,-67);
+\draw[flow] (66,-67) -- (none.west);
+
+\node[s, text width=24mm] (d1) at (110,-28) {Reject H0\\\sub{or no evidence}\\\sub{against H0}};
+\node[s, text width=24mm] (d2) at (110,-67) {Nominal only\\\sub{at most}};
+\draw[flow] (holm) -- (d1);
+\draw[flow] (none) -- (d2);
+
+\node[s, text width=18mm, minimum height=46mm] (rep) at (140.5,-47.5) {report\\[3pt]\sub{provenance}\\\sub{decisions}\\\sub{reproduce}\\[3pt]\sub{JSON, PDF}};
+\draw[flow] (d1.east) -- (d1.east -| rep.west);
+\draw[flow] (d2.east) -- (d2.east -| rep.west);
+\node[lbl, anchor=north, align=center, text width=40mm] at (110,-34.5) {E-0143, cabinet 2 near-miss:\\Holm \textit{p} 1.3×10\textsuperscript{−10}, reject};
+
+\swtoday{-86}{151}{
+  \node[impl, text width=72mm] (now) at (66,-91.5) {\code{simulate → chi\_square → chi2.sf → p < 0.05}};
+  \node[lbl, anchor=west] at ($(now.east)+(3,0)$) {one test, no plan};}
+\swkey{(0,-103)}
+\node[lbl, anchor=west] at (50,-103) {Example values: E-0143, independent run, reference model 0.2 (Python)};
+\end{tikzpicture}
+\end{document}

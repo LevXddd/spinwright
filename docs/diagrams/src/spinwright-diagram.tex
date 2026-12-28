@@ -1,0 +1,77 @@
+% Spinwright diagram style v2. Shared by every figure.
+% Sized for a GitHub README at full width (about 880 px): figures are at most
+% 150 mm wide, labels 9 pt, the smallest text 7.6 pt, which renders at 15 px or more.
+% Theme is chosen at build time: \def\swtheme{light} or \def\swtheme{dark}.
+\usepackage{fontspec}
+\setsansfont{IBMPlexSans}[Path=./fonts/,UprightFont=*-Regular,BoldFont=*-SemiBold,Extension=.ttf]
+\setmonofont{IBMPlexMono}[Path=./fonts/,UprightFont=*-Regular,BoldFont=*-Medium,Extension=.ttf]
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc,patterns}
+\providecommand{\swtheme}{light}
+\newif\ifswpaper
+\ifdefined\swpaperbuild \swpapertrue \fi
+\def\swdarkname{dark}
+\ifx\swtheme\swdarkname
+  % GitHub dark canvas #0D1117; figures stay transparent.
+  \definecolor{sw-text}{HTML}{F0F3F6}
+  \definecolor{sw-text2}{HTML}{B7BDC6}
+  \definecolor{sw-rule}{HTML}{454C56}
+  \definecolor{sw-edge}{HTML}{A9B1BB}
+  \definecolor{sw-panel}{HTML}{161B22}
+  \definecolor{sw-impl}{HTML}{2A313B}
+  \definecolor{sw-accent}{HTML}{79AFFF}
+  \definecolor{sw-a}{HTML}{56B4E9}
+  \definecolor{sw-b}{HTML}{F28A4A}
+\else
+  % Design v5 tokens (lab surface), text-3 dropped for contrast.
+  \definecolor{sw-text}{HTML}{18181B}
+  \definecolor{sw-text2}{HTML}{3F3F46}
+  \definecolor{sw-rule}{HTML}{C4C4CC}
+  \definecolor{sw-edge}{HTML}{3F3F46}
+  \definecolor{sw-panel}{HTML}{F4F4F5}
+  \definecolor{sw-impl}{HTML}{E4E4E7}
+  \definecolor{sw-accent}{HTML}{1F5FBF}
+  \definecolor{sw-a}{HTML}{0072B2}
+  \definecolor{sw-b}{HTML}{D55E00}
+\fi
+\newcommand{\code}[1]{{\ttfamily\fontsize{7.6}{9.2}\selectfont #1}}
+\newcommand{\sub}[1]{{\fontsize{7.6}{9.2}\selectfont\color{sw-text2}#1}}
+\tikzset{
+  every picture/.style={line join=round, line cap=butt},
+  sw/base/.style={font=\fontsize{9}{11}\selectfont, text=sw-text},
+  box/.style={sw/base, draw=sw-text2, line width=0.75pt, rounded corners=1.2pt,
+              inner xsep=3pt, inner ysep=2.5pt, align=center, minimum height=8mm},
+  impl/.style={box, fill=sw-impl, draw=sw-text, line width=0.9pt},
+  plan/.style={box, dash pattern=on 2.2pt off 1.5pt},
+  ext/.style={box, draw=sw-text2, text=sw-text2},
+  decides/.style={line width=1.4pt, draw=sw-accent},
+  flow/.style={draw=sw-edge, line width=0.7pt, -{Stealth[length=2mm,width=1.6mm]}},
+  ret/.style={draw=sw-edge, line width=0.7pt, -{Straight Barb[length=1.6mm,width=1.9mm]}},
+  lbl/.style={font=\fontsize{7.6}{9.2}\selectfont, text=sw-text2, inner sep=1pt, align=center},
+  lblc/.style={lbl, font=\ttfamily\fontsize{7.6}{9.2}\selectfont},
+  lanelabel/.style={font=\fontsize{8}{9.6}\selectfont\bfseries, text=sw-text2, anchor=north west, inner sep=0pt},
+  title/.style={font=\fontsize{10.5}{12.6}\selectfont\bfseries, text=sw-text, anchor=north west, inner sep=0pt},
+  caption/.style={font=\fontsize{8}{9.6}\selectfont, text=sw-text2, anchor=north west, inner sep=0pt},
+}
+% Key: implemented / planned / decides outcomes. #2 anchor; #1 extra items
+\newcommand{\swkey}[2][]{%
+  \begin{scope}[shift={#2}]
+    \node[impl, minimum width=5.5mm, minimum height=3.4mm, inner sep=0pt, anchor=west] (k1) at (0,0) {};
+    \node[lbl, anchor=west] at ($(k1.east)+(1.5pt,0)$) (k1t) {in repo};
+    \node[plan, minimum width=5.5mm, minimum height=3.4mm, inner sep=0pt, anchor=west] (k2) at ($(k1t.east)+(8pt,0)$) {};
+    \node[lbl, anchor=west] at ($(k2.east)+(1.5pt,0)$) (k2t) {planned};
+    #1
+  \end{scope}}
+\newcommand{\swkeydecides}{%
+    \draw[decides] ($(k2t.east)+(8pt,0)$) -- ++(5.5mm,0) coordinate (k3e);
+    \node[lbl, anchor=west] at ($(k3e)+(1.5pt,0)$) {decides outcomes};}
+% Header: title and one-line caption, dropped in paper builds
+\newcommand{\swhead}[2]{\ifswpaper\else
+  \node[title] at (0,0) {#1};
+  \node[caption] at (0,-5.2) {#2};\fi}
+% "Today" band: what exists in the repo now
+\newcommand{\swtoday}[3]{% #1 y, #2 right x, #3 content (nodes)
+  \draw[sw-rule, line width=0.6pt, rounded corners=2pt] (0,#1) rectangle (#2,#1-11);
+  \node[lanelabel, anchor=west] at (2,#1-5.5) {TODAY};
+  #3}
+\AtBeginDocument{\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy}

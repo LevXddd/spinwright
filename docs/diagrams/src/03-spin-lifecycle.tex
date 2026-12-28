@@ -1,0 +1,55 @@
+% title: Spinwright spin lifecycle (provably fair mode)
+% desc: One spin across four lanes: floor page, Python server, C engine, Python verifier. Before play the server draws a server seed with secrets and shows its SHA-256 commitment. For spin n the C engine computes HMAC-SHA256 under the server seed of the message experiment ID, nonce 3n plus reel index, and round, maps the 32-bit word to one of 64 virtual stops by weight and settles the 3 by 3 window; simulation mode uses xoshiro256++ instead. The server logs the spin and the floor animates to the stops it receives. After the last spin the seeds are revealed and an independent Python verifier recomputes every stop. All planned; today one reel is drawn with random.choices.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, s/.style={plan, text width=23mm, minimum height=9mm, inner xsep=1pt}]
+\def\yF{-21}\def\yS{-36}\def\yC{-51}\def\yA{-63}\def\yV{-79}
+\def\xa{26}\def\xb{54}\def\xc{80}\def\xd{106}\def\xf{135}
+\swhead{Spin lifecycle \textmd{\color{sw-text2}· one provably fair spin}}{The engine decides each spin before the reels move; the floor only animates to the stops it receives.}
+\begin{scope}[on background layer]
+\foreach \y in {\yF,\yS,\yV} \fill[sw-panel] (13,{\y+6.5}) rectangle (149,{\y-6.5});
+\fill[sw-panel] (13,{\yC+7}) rectangle (149,{\yA-6.5});
+\draw[sw-rule, line width=0.6pt] (39.5,-11) -- (39.5,-86);
+\draw[sw-rule, line width=0.6pt] (120.5,-11) -- (120.5,-86);
+\end{scope}
+\foreach \y/\t in {\yF/FLOOR, \yS/SERVER, -57/ENGINE, \yV/VERIFY} \node[lanelabel, anchor=west] at (0,\y) {\t};
+\node[lanelabel, anchor=south west] at (13.5,-12.3) {BEFORE};
+\node[lanelabel, anchor=south west] at (40,-12.3) {EACH SPIN \textit{n}};
+\node[lanelabel, anchor=south west] at (121,-12.3) {AFTER};
+
+\node[s] (commit) at (\xa,\yF) {commitment\\\sub{SHA-256(seed)}};
+\node[s] (seed)   at (\xa,\yS) {server seed\\\sub{\code{secrets}, 32 B}};
+\draw[flow] (seed) -- (commit);
+
+\node[s] (press) at (\xb,\yF) {SPIN};
+\node[s] (req)   at (\xb,\yS) {\code{POST …/spin}};
+\node[s, decides] (hm) at (\xb,\yC) {HMAC-SHA256\\\sub{\code{E-0143:3n+r:0}}};
+\node[s, decides] (alt) at (\xb,\yA) {or simulation\\\sub{xoshiro256++}};
+\node[s, decides] (vs) at (\xc,\yC) {virtual stop\\\sub{0–63 by weight}};
+\node[s] (st)  at (\xd,\yC) {settle\\\sub{window, paytable}};
+\node[s] (rec) at (\xd,\yS) {spin log\\\sub{stops, win}};
+\node[s] (anim) at (\xd,\yF) {animate\\\sub{to given stops}};
+\draw[flow] (press) -- (req);
+\draw[flow] (req) -- (hm);
+\draw[flow] (hm) -- (vs);
+\draw[flow] (alt.east) -| (vs.south);
+\draw[flow] (vs) -- (st);
+\draw[flow] (st) -- (rec);
+\draw[flow] (rec) -- (anim);
+\draw[sw-text2, line width=0.6pt, dash pattern=on 2.5pt off 1pt, rounded corners=1.5pt] ($(hm.north west)+(-1.3,4.6)$) rectangle ($(alt.south -| vs.east)+(1.3,-1.3)$);
+\node[lbl, anchor=north east, inner sep=0.6pt] at ($(vs.north east)+(1.1,4.4)$) {for reel \textit{r} = 0, 1, 2};
+
+\node[s] (rev) at (\xf,\yS) {reveal\\\sub{seeds}};
+\node[s] (chk) at (\xf,\yV) {recompute\\\sub{every stop}};
+\node[s] (ok)  at (\xf,\yF) {receipts\\\sub{pass or fail}};
+\draw[flow] (rev) -- (chk);
+\draw[flow] (chk.east) -- ++(2,0) |- (ok.east);
+\node[lbl, anchor=east] at ($(chk.west)+(-2.5,0)$) {Python \code{hmac}, independent of the C code};
+
+\swtoday{-90}{149}{
+  \node[impl, text width=52mm] (now) at (52,-95.5) {\code{rng.choices(symbols, weights)}};
+  \node[lbl, anchor=west] at ($(now.east)+(3,0)$) {one reel, no seed commitment};}
+\swkey[\swkeydecides]{(0,-107)}
+\end{tikzpicture}
+\end{document}

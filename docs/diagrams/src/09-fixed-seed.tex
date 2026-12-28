@@ -1,0 +1,15 @@
+% title: The same seed gives the same sequence
+% desc: Worked example from docs/simulation.md with illustrative values. With seed 1, runs 1, 2 and 3 all produce 4334, 7215, 1832. Seeding with time(NULL) changes the seed each second, so the runs differ, but anyone who knows the time can reproduce them.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, c/.style={box, text width=13mm, minimum height=7.5mm, font=\ttfamily\fontsize{8.5}{10}\selectfont, inner xsep=1pt}]
+\swhead{Same seed, same numbers \textmd{\color{sw-text2}· reproducible, not unpredictable}}{Illustrative values from \code{docs/simulation.md}.}
+\node[box, text width=18mm, minimum height=10mm, line width=1.2pt, draw=sw-text] (s) at (10,-30) {seed\\\code{srand(1)}};
+\foreach \i/\y in {1/-19, 2/-30, 3/-41} {
+  \node[lbl, anchor=east] (r\i) at (38,\y) {run \i};
+  \node[c] at (46,\y) {4334}; \node[c] at (61,\y) {7215}; \node[c] at (76,\y) {1832};
+  \draw[flow] (s.east) -- (r\i.west);}
+\node[lbl, anchor=west, align=left, text width=56mm] at (88,-30) {Identical every run. Useful for tests (Spinwright fixes seed 42); useless for fairness, because the next value is known.\\[3pt]\code{srand(time(NULL))} changes the seed once a second; anyone who knows the time can rebuild the sequence.};
+\end{tikzpicture}
+\end{document}

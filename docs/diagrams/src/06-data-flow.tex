@@ -1,0 +1,60 @@
+% title: Spinwright data flow between the browser, Python and C
+% desc: Planned messages across five lifelines: browser, FastAPI server, ctypes binding, C engine, experiment store. Setup: the browser posts commit; the server draws seeds and the assignment with secrets, stores them and returns commitments only. Spin: the server calls the binding, which calls sw_spin_once; integer stops and win return and the spin is appended to the log. Live: server-sent events per spin, with no machine field while blinded. Tests: the server reads spin logs and returns evidence and decision. Trace: the server recomputes a spin with Python hmac. On import the binding checks the library version and struct sizes. Today version 0 runs in one Python process.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\newcommand{\msg}[5][]{\draw[flow,#1] (#3,#2) -- node[lblc,above,inner sep=0.6pt]{#5} (#4,#2);}
+\newcommand{\back}[4]{\draw[ret] (#2,#1) -- node[lblc,above,inner sep=0.6pt]{#4} (#3,#1);}
+\newcommand{\note}[3]{\node[lbl, anchor=west, inner sep=0.6pt] at (#2,#1) {#3};}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, h/.style={plan, text width=22mm, minimum height=9mm, inner xsep=1pt}]
+\def\xB{24}\def\xS{60}\def\xN{92}\def\xC{120}\def\xF{146}
+\swhead{Data flow \textmd{\color{sw-text2}· browser, Python and C}}{Routes from Design v5. Filled arrow: request or call. Open arrow: reply. Only integers cross into C.}
+\node[h] at (\xB,-16) {Browser};
+\node[h] at (\xS,-16) {Server\\\sub{FastAPI, stats}};
+\node[h] at (\xN,-16) {Binding\\\sub{ctypes}};
+\node[h, decides] at (\xC,-16) {Engine\\\sub{libspinwright}};
+\node[h] at (\xF,-16) {Store\\\sub{logs, plans}};
+\begin{scope}[on background layer]
+\foreach \x in {\xB,\xS,\xN,\xC,\xF} \draw[sw-rule, line width=0.7pt] (\x,-20.5) -- (\x,-109);
+\foreach \y/\h in {-23/11, -36/18, -56/9, -67/11, -80/9, -91/9} \fill[sw-panel] (0,\y) rectangle (158,\y-\h);
+\end{scope}
+\foreach \y/\t in {-25.5/SETUP, -38.5/SPIN, -58.5/LIVE, -69.5/TESTS, -82.5/TRACE, -93.5/LOAD} \node[lanelabel, anchor=west] at (0,\y) {\t};
+
+\msg{-27}{\xB}{\xS}{POST …/commit}
+\msg{-27}{\xS}{\xF}{commitments}
+\back{-31.5}{\xS}{\xB}{commitments}
+\note{-31.5}{\xS+1}{seeds drawn once with \code{secrets}}
+
+\msg{-40}{\xB}{\xS}{POST …/spin}
+\msg{-40}{\xS}{\xN}{spin()}
+\msg[decides]{-40}{\xN}{\xC}{sw\_spin\_once}
+\back{-44}{\xC}{\xN}{int32 stops, win}
+\back{-44}{\xN}{\xS}{dict}
+\msg{-48}{\xS}{\xF}{append to spin log}
+\back{-52}{\xS}{\xB}{stops, win, nonces}
+
+\msg{-60}{\xB}{\xS}{GET …/live}
+\back{-63.5}{\xS}{\xB}{SSE per spin}
+\note{-63.5}{\xS+1}{no \code{machine} field while blinded}
+
+\msg{-71}{\xB}{\xS}{GET …/tests}
+\back{-71}{\xF}{\xS}{spin logs}
+\back{-75}{\xS}{\xB}{evidence, decision}
+
+\msg{-84}{\xB}{\xS}{GET …/trace}
+\back{-87.5}{\xS}{\xB}{u32, stop, verified}
+\note{-87.5}{\xS+1}{recomputed with Python \code{hmac}}
+
+\msg{-95}{\xN}{\xC}{sw\_version()}
+\back{-98.5}{\xC}{\xN}{sizes}
+\node[lbl, anchor=east] at (\xN-1.5,-98.5) {refuse to load on mismatch};
+
+\foreach \a/\b/\t in {\xB/\xS/{JSON over HTTP}, \xS/\xN/{Python objects}, \xN/\xC/{C ABI, integers}, \xC/\xF/{files}}
+  \node[lbl, anchor=north] at ({(\a+\b)/2},-102.5) {\t};
+
+\swtoday{-111}{158}{
+  \node[impl, text width=40mm] (now) at (45,-116.5) {\code{simulator.py}};
+  \node[lbl, anchor=west] at ($(now.east)+(3,0)$) {one process, Python dicts, no HTTP or C};}
+\swkey[\swkeydecides]{(0,-128)}
+\end{tikzpicture}
+\end{document}

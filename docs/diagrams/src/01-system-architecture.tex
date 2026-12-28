@@ -1,0 +1,56 @@
+% title: Spinwright system architecture (C4 container view)
+% desc: Planned containers of Spinwright in three lanes. Browser: floor and lab pages, display only. Python: a FastAPI server that enforces blinding, an audit core and a ctypes binding. C: libspinwright, which decides every spin, and the spinwright-sim command line tool. An experiment store holds plans, seed commitments, spin logs and the audit log. Implemented in the repository today: the version 0 Python simulator, its tests and a C teaching program.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\def\rA{-22}\def\rB{-37}\def\rC{-52}
+\swhead{System architecture \textmd{\color{sw-text2}· C4 container view}}{C produces outcomes, Python judges them, the browser only shows them.}
+\begin{scope}[on background layer]
+\fill[sw-panel, rounded corners=1.5pt] (18,-12) rectangle (45,-59);
+\fill[sw-panel, rounded corners=1.5pt] (48,-12) rectangle (106,-59);
+\fill[sw-panel, rounded corners=1.5pt] (109,-12) rectangle (150,-59);
+\end{scope}
+\node[lanelabel] at (20,-13.6) {BROWSER};
+\node[lanelabel] at (50,-13.6) {PYTHON};
+\node[lanelabel] at (111,-13.6) {C};
+
+\begin{scope}[every node/.style={sw/base, anchor=west, inner sep=0pt}]
+\node (player)   at (0,\rA) {Player};
+\node (auditor)  at (0,\rB) {Auditor};
+\node (operator) at (0,\rC) {Operator};
+\end{scope}
+
+\node[plan, text width=21mm] (floor) at (31.5,\rA) {Floor page\\\sub{HTML · JS}};
+\node[plan, text width=21mm] (lab)   at (31.5,\rB) {Lab page\\\sub{HTML · JS}};
+\node[plan, text width=23mm, minimum height=23mm] (api) at (64,{(\rA+\rB)/2}) {API server\\\sub{FastAPI}\\[3pt]\sub{withholds machine}\\\sub{while blinded}};
+\node[plan, text width=21mm] (audit) at (71,\rC) {Audit core\\\sub{SciPy}};
+\node[plan, text width=9mm, minimum height=41mm, inner xsep=1pt] (bind) at (98,{(\rA+\rC)/2}) {};
+\node[rotate=90, sw/base] at (bind.center) {ctypes \sub{· \code{\_native.py}}};
+\node[plan, decides, text width=31mm, minimum height=23mm] (lib) at (129.5,{(\rA+\rB)/2}) {libspinwright\\\sub{C11 shared library}\\[3pt]\sub{RNG · HMAC · reels}\\\sub{PAR · Monte Carlo}};
+\node[plan, text width=31mm] (cli) at (129.5,\rC) {spinwright-sim\\\sub{command line}};
+
+\node[plan, text width=126mm, minimum height=8mm, anchor=west] (store) at (19,-67) {Experiment store \sub{· plans, seed commitments, spin logs, audit log (JSON and binary files)}};
+
+\draw[flow] (player.east)  ++(1,0) -- node[lbl,above]{plays} (floor.west);
+\draw[flow] (auditor.east) ++(1,0) -- node[lbl,above]{reads} (lab.west);
+\draw[flow] (operator.east) ++(1,0) -- node[lbl,above,pos=0.4]{sets up} (25,\rC) -- (25,0 |- lab.south);
+\draw[flow] (floor.east) -- (floor.east -| api.west);
+\draw[flow] (lab.east) -- (lab.east -| api.west);
+\node[lbl, fill=sw-panel] at (46.5,{(\rA+\rB)/2}) {JSON};
+\draw[flow] (api.south -| audit.north) -- node[lbl,right]{runs tests} (audit.north);
+\draw[flow] (api.east) -- (api.east -| bind.west);
+\draw[flow] (audit.east) -- (audit.east -| bind.west);
+\draw[flow] (bind.east |- lib.west) -- (lib.west);
+\draw[flow] (cli.north) -- node[lbl,right]{links} (lib.south);
+\draw[flow] (cli.south) -- node[lbl,right]{spin logs} (cli.south |- store.north);
+\draw[flow] (audit.south |- store.north) -- node[lbl,right]{reads} (audit.south);
+\draw[flow] (55,0 |- api.south) -- node[lbl,left]{writes} (55,0 |- store.north);
+
+\swtoday{-76}{150}{
+  \node[impl, text width=27mm] at (36,-81.5) {\code{simulator.py}};
+  \node[impl, text width=31mm] at (73,-81.5) {\code{test\_simulator.py}};
+  \node[impl, text width=31mm] at (129.5,-81.5) {\code{implementation.c}};}
+\swkey[\swkeydecides]{(0,-93)}
+\end{tikzpicture}
+\end{document}

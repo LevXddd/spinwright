@@ -1,0 +1,50 @@
+% title: Spinwright C engine architecture (libspinwright components)
+% desc: Planned components of libspinwright. The Python ctypes binding and the spinwright-sim command line tool call one public header, spinwright.h. Engines (Monte Carlo, exact PAR sheet, spin log, provably fair stop) call the machine layer (reel settle, rigs), which calls primitives (xoshiro256++ seeded by SplitMix64 with unbiased bounded integers, weak teaching generators, HMAC-SHA256). Unity tests and sanitizer builds check the library. Today only a standalone C teaching program exists.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, row/.style={minimum height=10mm, text width=31mm}]
+\def\rA{-22}\def\rB{-35}\def\rC{-48}\def\rD{-61}
+\def\xE{45.5}\def\xM{85.5}\def\xP{125.5}
+\swhead{C engine \textmd{\color{sw-text2}· components of libspinwright}}{Planned layout of \code{c/src/}. Arrows go from caller to callee. Callers allocate all state.}
+\begin{scope}[on background layer]
+\foreach \x in {\xE,\xM,\xP} \fill[sw-panel, rounded corners=1.5pt] (\x-18.5,-12) rectangle (\x+18.5,-68);
+\end{scope}
+\node[lanelabel] at (\xE-17,-13.6) {ENGINES};
+\node[lanelabel] at (\xM-17,-13.6) {MACHINE};
+\node[lanelabel] at (\xP-17,-13.6) {PRIMITIVES};
+
+\node[plan, minimum height=10mm, text width=13mm, inner xsep=1.5pt] (bind) at (8,\rA) {Python\\\sub{ctypes}};
+\node[plan, minimum height=10mm, text width=13mm, inner xsep=1.5pt] (cli)  at (8,\rD) {CLI\\\sub{\code{sim}}};
+\node[plan, minimum height=49mm, minimum width=5.5mm, inner sep=0pt] (api) at (21.5,{(\rA+\rD)/2}) {};
+\node[rotate=90, sw/base] at (api.center) {\code{spinwright.h}};
+
+\node[plan, row] (mc)   at (\xE,\rA) {\code{montecarlo.c}\\\sub{N spins → summary}};
+\node[plan, row] (par)  at (\xE,\rB) {\code{par.c}\\\sub{exact over 64³}};
+\node[plan, row] (log)  at (\xE,\rC) {\code{log.c}\\\sub{spin log, raw bits}};
+\node[plan, row, decides] (fair) at (\xE,\rD) {\code{fair.c}\\\sub{HMAC → stop}};
+\node[plan, decides, text width=31mm, minimum height=23mm] (reels) at (\xM,{(\rA+\rB)/2}) {\code{machine.c}\\\code{reels.c}\\[3pt]\sub{22 stops, 64 virtual}\\\sub{3×3 window, paytable}};
+\node[plan, row] (rigs) at (\xM,\rC) {\code{rigs.c}\\\sub{sticky, compensator}};
+\node[plan, decides, text width=31mm, minimum height=23mm] (rng) at (\xP,{(\rA+\rB)/2}) {\code{rng.c}\\[3pt]\sub{xoshiro256++}\\\sub{SplitMix64 seed}\\\sub{unbiased bounded int}};
+\node[plan, row] (weak) at (\xP,\rC) {\code{weak\_rng.c}\\\sub{LCG, \code{rand() \% 100}}};
+\node[plan, row] (hmac) at (\xP,\rD) {\code{hmac.c}, \code{sha256.c}\\\sub{teaching version}};
+
+\draw[flow] (bind.east) -- (bind.east -| api.west);
+\draw[flow] (cli.east) -- (cli.east -| api.west);
+\foreach \n in {mc,par,log,fair} \draw[flow] (api.east |- \n) -- (\n.west);
+\draw[flow] (mc.east) -- (mc.east -| reels.west);
+\draw[flow] (par.east) -- (par.east -| reels.west);
+\draw[flow] (log.east) -- (rigs.west);
+\draw[flow] (reels.south) -- (rigs.north);
+\draw[flow] (reels.east) -- (rng.west);
+\draw[flow] (fair.east) -- (hmac.west);
+
+\node[lbl, anchor=north west, align=left, text width=144mm] at (0,-71) {\textbf{Checks}\enspace Unity tests: RFC 4231 HMAC vectors, SHA-256 and xoshiro reference outputs, exact PAR (RTP 93.46 \%). ASan and UBSan builds, warnings as errors.};
+\node[lbl, anchor=north west, align=left, text width=144mm] at (0,-80) {\textbf{Rules}\enspace C11 · no global state · caller allocates · integers only · error codes, no \code{printf}};
+
+\swtoday{-87}{144}{
+  \node[impl, text width=31mm] (now) at (\xE,-92.5) {\code{implementation.c}};
+  \node[lbl, anchor=west, align=left] at ($(now.east)+(3,0)$) {\code{rand() \% 100} demo; becomes \code{weak\_rng.c}};}
+\swkey[\swkeydecides]{(0,-104)}
+\end{tikzpicture}
+\end{document}

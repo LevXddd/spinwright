@@ -1,0 +1,19 @@
+% title: A tiny linear congruential generator repeats after four values
+% desc: Worked example from docs/simulation.md. The rule x next equals 3 x plus 1 modulo 10, started from seed 1, gives 4, then 3, then 0, then 1 again. The sequence repeats with period 4, and each value depends on the previous one.
+\documentclass[tikz,border=3pt]{standalone}
+\input{spinwright-diagram}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, v/.style={box, minimum width=12mm, minimum height=10mm, font=\ttfamily\fontsize{11}{13}\selectfont}]
+\swhead{A tiny generator \textmd{\color{sw-text2}· {\ttfamily x\textsubscript{next} = (3x + 1) mod 10}}}{Each value comes from the previous one, so the sequence is fixed and soon repeats.}
+\node[v, line width=1.2pt, draw=sw-text] (a) at (8,-24) {1};
+\node[v] (b) at (45,-24) {4};
+\node[v] (c) at (82,-24) {3};
+\node[v] (d) at (119,-24) {0};
+\node[lbl, anchor=south] at (a.north) {seed};
+\draw[flow] (a) -- node[lbl,above]{3·1+1 = 4} (b);
+\draw[flow] (b) -- node[lbl,above]{3·4+1 = 13 → 3} (c);
+\draw[flow] (c) -- node[lbl,above]{3·3+1 = 10 → 0} (d);
+\draw[flow] (d.south) -- ++(0,-7) -| node[lbl,above,pos=0.25]{3·0+1 = 1} (a.south);
+\node[lbl, anchor=west, align=left] at (128,-24) {period 4\\of 10 values};
+\end{tikzpicture}
+\end{document}
